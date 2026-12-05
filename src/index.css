@@ -289,6 +289,20 @@ body,
   min-height: 100%;
 }
 
+/* The page's own scrollbar is hidden; scrolling by wheel, touch and keyboard is
+ * untouched. Root only: the inner lists keep their styled scrollbars. The
+ * ::-webkit- form is a fallback for engines without the standard property,
+ * as in App.css. */
+html {
+  scrollbar-width: none;
+}
+
+@supports not (scrollbar-width: none) {
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 body {
   background: var(--color-bg);
   cursor: default;
