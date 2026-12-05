@@ -2446,8 +2446,8 @@ second lockfile and resolves different versions. Say "uses pnpm" rather than
 nothing enforces it.
 
 **The app does tell you where your progress lives, and this file briefly said
-it did not.** `Settings → your data` reads "Everything is stored in this
-browser and never leaves it. Export to keep a copy or move to another machine."
+it did not.** `Settings → your data` reads "Your practice history is stored in this
+browser. The visitor count is provided by GoatCounter. Export to keep a copy or move to another machine."
 What is true is narrower: nothing says it on the practice screen, where a first
 visitor is. The README repeats it because a reader deciding whether to invest
 practice time should not have to open Settings to find out.

@@ -125,6 +125,42 @@ import { OnScreenKeyboard } from "./ui/OnScreenKeyboard";
 import { Topbar } from "./ui/Topbar";
 import { routeFromHash, type RouteName } from "./ui/router";
 
+/*
+ * GoatCounter site code (the part before `.goatcounter.com`). PLACEHOLDER: swap
+ * in the real code and nothing else needs touching. While it still reads
+ * `GOATCOUNTER_CODE` no script is loaded and nothing is requested.
+ * The count script form and the `/counter/TOTAL.json` URL are the standard
+ * GoatCounter ones, not verified against this account. The count also needs
+ * "Allow adding visitor counts on your website" ticked in GoatCounter settings.
+ */
+const GOATCOUNTER_CODE: string = "japanese-romaji";
+
+function VisitorCount() {
+  const [count, setCount] = createSignal<string | null>(null);
+  onMount(() => {
+    if (GOATCOUNTER_CODE === "GOATCOUNTER_CODE") return;
+    const host = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.dataset.goatcounter = `${host}/count`;
+    document.head.appendChild(script);
+    fetch(`${host}/counter/TOTAL.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { count?: string } | null) => {
+        if (j && typeof j.count === "string") setCount(j.count);
+      })
+      .catch(() => {});
+  });
+  return (
+    <footer class="site-footer">
+      <p class="muted">
+        visitors: <span class="visitor-count">{count() ?? "—"}</span>
+      </p>
+    </footer>
+  );
+}
+
 /**
  * One store for the whole page. `durable` is false when the browser has no
  * IndexedDB at all — private browsing in some engines, or a locked-down embed —
@@ -2448,8 +2484,8 @@ function App() {
 
             <h2>your data</h2>
             <p class="muted">
-              Everything is stored in this browser and never leaves it. Export
-              to keep a copy or move to another machine.
+              Your practice history is stored in this browser. The visitor count
+              is provided by GoatCounter. Export to keep a copy or move to another machine.
             </p>
             <div class="action-row">
               <button
@@ -2491,6 +2527,7 @@ function App() {
           </section>
         </Show>
 
+        <VisitorCount />
         <TooltipLayer />
       </main>
     </Show>

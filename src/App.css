@@ -3123,3 +3123,11 @@ meter::-webkit-meter-optimum-value {
   font-size: var(--fs-13);
   padding: var(--space-3) var(--space-4);
 }
+
+/* Quiet line at the foot of every page; the count is a footnote, not a metric. */
+.site-footer {
+  font-size: var(--fs-13);
+  margin-block-start: auto;
+  padding-block-start: var(--space-6);
+  text-align: center;
+}
